@@ -1,0 +1,17 @@
+{
+  "port": 8080,
+  "proxy_url": "",
+  "proxy_prefer": true,
+  "doc_root": "",
+  "root_require_read": false,
+  "allowed_origins": [],
+  "rate_limit": {
+    "enabled": true,
+    "public": { "max": 20, "window_seconds": 60 },
+    "api": { "max": 10, "window_seconds": 60 }
+  },
+  "db_query": {
+    "timeout_ms": 2000,
+    "max_rows": 500
+  }
+}

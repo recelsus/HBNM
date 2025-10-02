@@ -1,0 +1,18 @@
+// vim: filetype=cpp:expandtab:ts=4:sw=4:softtabstop=4
+#pragma once
+#include <string>
+#include <drogon/HttpRequest.h>
+#include <vector>
+#include <tuple>
+
+namespace log_db {
+    // Inserts an access record into SQLite database
+    void insert(
+        const drogon::HttpRequestPtr &req,
+        bool allowed,
+        const std::string &reason = "",
+        int duration_ms = -1
+    );
+    // Selects recent access logs (timestamp, ip, endpoint)
+    std::vector<std::tuple<std::string, std::string, std::string>> selectRecent(int limit = 100);
+}

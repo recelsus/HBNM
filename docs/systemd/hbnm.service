@@ -1,0 +1,22 @@
+[Unit]
+Description=HBNM server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/hbnm --config /etc/hbnm/server.json
+WorkingDirectory=/var/lib/hbnm
+Restart=on-failure
+RestartSec=3
+User=www-data
+Group=www-data
+Environment=PORT=8080
+# Environment=PROXY_URL=http://127.0.0.1:4321
+# Environment=PROXY_PREFER=1
+# Environment=DOC_ROOT=/srv/www
+# Environment=ROOT_REQUIRE_READ=0
+
+[Install]
+WantedBy=multi-user.target
+
